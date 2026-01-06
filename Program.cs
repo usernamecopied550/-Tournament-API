@@ -5,7 +5,7 @@ using TournamentApi.GraphQL;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 🔐 JWT Authentication
+
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -27,7 +27,7 @@ builder.Services.AddAuthentication(options =>
     };
 });
 
-// 🔗 GraphQL
+
 builder.Services
     .AddGraphQLServer()
     .AddQueryType<Query>()
@@ -40,3 +40,4 @@ app.UseAuthentication();
 app.MapGraphQL();
 
 app.Run();
+
